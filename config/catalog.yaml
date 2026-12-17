@@ -1,0 +1,47 @@
+# Product catalog: the same SKUs as business-ops-agent (src/opsagent/mocks/seed.py).
+# `tr` is the Turkish name used by the synthetic-data generator and shown to the model.
+# Inactive SKUs stay in the catalog: a customer may still name them, and the extractor must
+# return them as written so the agent's policy can reject them (extraction never decides validity).
+version: 1
+source: business-ops-agent@main src/opsagent/mocks/seed.py
+items:
+  - {sku: CHR-ERGO-01, en: Ergonomic office chair, tr: Ergonomik ofis sandalyesi, active: true}
+  - {sku: CHR-ERGO-02, en: Ergonomic chair with headrest, tr: Başlıklı ergonomik sandalye, active: true}
+  - {sku: CHR-EXEC-01, en: Executive leather chair, tr: Deri yönetici koltuğu, active: true}
+  - {sku: CHR-STACK-01, en: Stacking visitor chair, tr: İstiflenebilir misafir sandalyesi, active: true}
+  - {sku: CHR-STOOL-01, en: Drafting stool, tr: Çizim taburesi, active: true}
+  - {sku: CHR-LEGACY-09, en: Legacy task chair, tr: Eski model çalışma sandalyesi, active: false}
+  - {sku: DSK-STD-140, en: Desk 140x70, tr: Çalışma masası 140x70, active: true}
+  - {sku: DSK-STD-160, en: Desk 160x80, tr: Çalışma masası 160x80, active: true}
+  - {sku: DSK-SIT-140, en: Sit-stand desk 140x70, tr: Yüksekliği ayarlanabilir masa 140x70, active: true}
+  - {sku: DSK-SIT-160, en: Sit-stand desk 160x80, tr: Yüksekliği ayarlanabilir masa 160x80, active: true}
+  - {sku: DSK-BENCH-4, en: Bench desk for 4, tr: 4 kişilik bench masa, active: true}
+  - {sku: DSK-CORNER-01, en: Corner desk, tr: Köşe masa, active: true}
+  - {sku: TBL-MEET-6, en: "Meeting table, 6 seats", tr: 6 kişilik toplantı masası, active: true}
+  - {sku: TBL-MEET-10, en: "Meeting table, 10 seats", tr: 10 kişilik toplantı masası, active: true}
+  - {sku: TBL-CAFE-01, en: Cafe table, tr: Kafe masası, active: true}
+  - {sku: CAB-PED-3, en: "Mobile pedestal, 3 drawers", tr: 3 çekmeceli tekerlekli keson, active: true}
+  - {sku: CAB-FILE-4, en: "Filing cabinet, 4 drawers", tr: 4 çekmeceli dosya dolabı, active: true}
+  - {sku: CAB-LOCK-12, en: "Locker unit, 12 doors", tr: 12 kapılı soyunma dolabı, active: true}
+  - {sku: SHF-BOOK-5, en: "Bookshelf, 5 shelves", tr: 5 raflı kitaplık, active: true}
+  - {sku: SHF-WALL-01, en: Wall shelf, tr: Duvar rafı, active: true}
+  - {sku: LMP-DESK-LED, en: LED desk lamp, tr: LED masa lambası, active: true}
+  - {sku: LMP-FLOOR-01, en: Floor lamp, tr: Lambader, active: true}
+  - {sku: ACC-MON-ARM, en: "Monitor arm, dual", tr: Çiftli monitör kolu, active: true}
+  - {sku: ACC-FOOT-01, en: Footrest, tr: Ayak desteği, active: true}
+  - {sku: ACC-CABLE-01, en: Cable tray, tr: Kablo kanalı, active: true}
+  - {sku: ACC-WBOARD-180, en: Whiteboard 180x90, tr: Beyaz tahta 180x90, active: true}
+  - {sku: ACC-SCREEN-01, en: Desk privacy screen, tr: Masa paravanı, active: true}
+  - {sku: ACC-PAD-01, en: Chair mat, tr: Sandalye altı koruyucu, active: true}
+  - {sku: SOF-2S-01, en: Two-seat lounge sofa, tr: İkili bekleme koltuğu, active: true}
+  - {sku: SOF-POD-01, en: Acoustic phone booth, tr: Akustik telefon kabini, active: true}
+  - {sku: SUP-PAPER-A4, en: "A4 copy paper, box of 5 reams", tr: "A4 fotokopi kağıdı, 5 topluk koli", active: true}
+  - {sku: SUP-PEN-50, en: "Ballpoint pens, box of 50", tr: "Tükenmez kalem, 50'li kutu", active: true}
+  - {sku: SUP-TONER-01, en: Toner cartridge, tr: Toner kartuşu, active: true}
+  - {sku: SUP-NOTE-12, en: "Notebooks, pack of 12", tr: "Defter, 12'li paket", active: true}
+  - {sku: SUP-BIN-01, en: Recycling bin set, tr: Geri dönüşüm kutusu seti, active: true}
+  - {sku: SUP-CHAIR-WHEEL, en: "Chair castors, set of 5", tr: "Sandalye tekerleği, 5'li set", active: true}
+  - {sku: SUP-DESK-ORG, en: Desk organiser, tr: Masa düzenleyici, active: true}
+  - {sku: SUP-LABEL-01, en: Label printer, tr: Etiket yazıcı, active: true}
+  - {sku: SUP-SHRED-01, en: Paper shredder, tr: Evrak imha makinesi, active: true}
+  - {sku: SUP-OLD-07, en: Legacy binder, tr: Eski model klasör, active: false}

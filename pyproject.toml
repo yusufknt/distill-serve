@@ -1,0 +1,73 @@
+[project]
+name = "distill-serve"
+version = "0.1.0"
+description = "Distill a Gemini extraction task into a small open model, serve it, and route between them by measured confidence."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-genai>=3.9.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+dserve = "dserve.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.7",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dserve"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "B", "UP", "N", "S", "BLE", "A", "C4", "DTZ", "T20", "SIM",
+    "PTH", "RUF", "PL", "TRY", "RET", "PIE",
+]
+ignore = [
+    "PLR0913",  # constructor injection legitimately takes many collaborators
+    "PLR0911",  # exhaustive match over a closed enum
+    "TRY003",   # descriptive exception messages are fine
+    "RUF001",   # bilingual (EN/TR): Turkish letters such as ı are intended
+    "RUF003",
+    "S311",     # random is used for data sampling, not cryptography
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+"src/dserve/cli.py" = ["T201"]
+"scripts/**" = ["T201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

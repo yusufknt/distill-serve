@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.env
+# Generated data and run outputs: regenerate with `dserve gen` / `dserve eval`.
+data/synth/
+results/*.json
+!results/.gitkeep
+.DS_Store

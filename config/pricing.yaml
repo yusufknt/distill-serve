@@ -1,0 +1,26 @@
+# Cost model for every system in the results table.
+#
+# API models: list prices per 1M tokens (standard pay-as-you-go, text, <=200K context). Output
+# includes thinking tokens. Same source and figures as business-ops-agent/config/llm_pricing.yaml.
+#
+# Self-hosted models have no per-token price. Their cost per request is
+# (GPU $/hour) / (requests served per hour at the measured load), so it depends on traffic. The
+# report shows it at the throughput measured in the load test and the break-even request rate
+# against the API (see ADR-0004). GPU prices are filled in when the serving target is chosen (week 3).
+version: "2026-12-17"
+currency: USD
+per_tokens: 1000000
+
+api:
+  gemini-3.5-flash-lite:
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+    input: "0.30"
+    cached_input: "0.03"
+    output: "2.50"
+  gemini-3.8-flash:
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+    input: "0.75"
+    cached_input: "0.075"
+    output: "3.75"
+
+gpu_hourly: {}
